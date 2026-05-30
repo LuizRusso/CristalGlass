@@ -1,0 +1,98 @@
+Código Banco de dados POSTGRESSQL:
+
+tela estoque
+
+CREATE TABLE produtos
+(
+    id SERIAL PRIMARY KEY,
+    nome VARCHAR(100),
+    quantidade INT,
+    preco NUMERIC(10,2)
+);
+
+tela Serviços
+
+CREATE TABLE servicos
+(
+    id SERIAL PRIMARY KEY,
+
+    cliente VARCHAR(100),
+    telefone VARCHAR(30),
+
+    material VARCHAR(100),
+
+    largura NUMERIC(10,2),
+    altura NUMERIC(10,2),
+
+    rua VARCHAR(100),
+    numero VARCHAR(20),
+    bairro VARCHAR(100),
+    cidade VARCHAR(100),
+    estado VARCHAR(50),
+
+    data_pedido DATE,
+    data_entrega DATE,
+
+    status VARCHAR(50),
+
+    valor NUMERIC(10,2),
+
+    observacao TEXT
+);
+
+Tela Compras:
+
+CREATE TABLE fornecedores
+(
+    id SERIAL PRIMARY KEY,
+
+    fornecedor VARCHAR(100),
+
+    cnpj VARCHAR(30),
+
+    telefone VARCHAR(30),
+
+    email VARCHAR(100)
+);
+
+CREATE TABLE materiais_fornecedor
+(
+    id SERIAL PRIMARY KEY,
+
+    fornecedor VARCHAR(100),
+
+    material VARCHAR(100),
+
+    preco NUMERIC(10,2)
+);
+
+INSERT INTO materiais_fornecedor
+(fornecedor, material, preco)
+VALUES
+
+('Vidros Brasil', 'Vidro Temperado', 250),
+('Vidros Brasil', 'Vidro Laminado', 320),
+('Vidros Brasil', 'Espelho', 220),
+
+('Alumix', 'Aluminio', 180),
+('Alumix', 'Esquadria', 350),
+
+('Metal Forte', 'Ferro', 220),
+('Metal Forte', 'Porta de Ferro', 900);
+
+CREATE TABLE compras
+(
+    id SERIAL PRIMARY KEY,
+
+    fornecedor VARCHAR(100),
+
+    cnpj VARCHAR(30),
+
+    telefone VARCHAR(30),
+
+    email VARCHAR(100),
+
+    material VARCHAR(100),
+
+    preco NUMERIC(10,2)
+);
